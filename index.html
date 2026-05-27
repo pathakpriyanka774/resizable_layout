@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>ResizableLayoutPanel Demo</title>
+  <style>
+    html, body { height: 100%; margin: 0; font-family: sans-serif; }
+    #app { height: 100vh; padding: 12px; box-sizing: border-box; }
+    .demo-box {
+      height: 320px;
+      border: 1px solid #e0e0e0;
+      margin-bottom: 18px;
+    }
+    resizable-layout-panel .panel { font-weight:600; font-size:16px; color:#fff; }
+    
+    /* We use default slot names in JS (panel-0, panel-1, ...). */
+    resizable-layout-panel ::slotted(*) { width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+    /* But if you want style inside slot, add content with background. */
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h3>Horizontal — 3 panels</h3>
+    <div class="demo-box">
+      <resizable-layout-panel direction="horizontal" numberofresizablepanels="3" style="--panel-bg: transparent;">
+        <div slot="panel-0" style="background:#1e88e5; color:#fff;">Panel 1</div>
+        <div slot="panel-1" style="background:#fb8c00; color:#fff;">Panel 2</div>
+        <div slot="panel-2" style="background:#e53935; color:#fff;">Panel 3</div>
+      </resizable-layout-panel>
+    </div>
+
+    <h3>Vertical — 3 panels</h3>
+    <div class="demo-box">
+      <resizable-layout-panel direction="vertical" numberofresizablepanels="3" style="--panel-bg: transparent;">
+        <div slot="panel-0" style="background:#43a047; color:#fff;">Panel A</div>
+        <div slot="panel-1" style="background:#fb8c00; color:#fff;">Panel B</div>
+        <div slot="panel-2" style="background:#e53935; color:#fff;">Panel C</div>
+      </resizable-layout-panel>
+    </div>
+  </div>
+
+  <script type="module" src="./resizable-layout-panel.js"></script>
+</body>
+</html>
